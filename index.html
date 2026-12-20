@@ -105,6 +105,7 @@ details.w .exp{margin-bottom:14px}
 .swl li{justify-content:space-between}
 textarea{font:16px/1.4 var(--font)}
 nav.bottom a{white-space:nowrap}
+nav[hidden]{display:none!important}
 nav.bottom .badge{font-size:.7rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -204,16 +205,17 @@ function rHome(){
 }
 const freqChip=q=>`<span class="chip ${q.freq>=3?'hot':''}"><i>${q.freq>=3?'local_fire_department':'star'}</i>${q.freq>=3?'빈출':q.freq==2?'자주 나옴':'가끔 나옴'}</span>`;
 const boxHtml=q=>q.box&&q.box.length?`<div class="qbox">${q.box.map(b=>`<div>${esc(b)}</div>`).join('')}</div>`:'';
+const expText=q=>esc(q.exp).replace(/ ([①②③④⑤]) (?=\S)/g,'\n\n$1 ');
 const flagHtml=q=>q.flag?`<div class="flag"><i>info</i><span>최근 개정 확인 필요: ${esc(q.flag)}</span></div>`:'';
 function rQuiz(){
  if(!quiz||!quiz.ids.length){view='home';return rHome()}
  const id=quiz.ids[quiz.i],q=Q[id],s=SUB[q.k],p=picked(id),n=quiz.ids.length;
  const opts=q.opts.map((o,j)=>{const k=j+1;let c='';if(p!=null)c=k===q.ans?'ok':k===p?'no':'dim';
   const act=p==null?`data-act="ans" data-n="${k}" role="button" tabindex="0"`:'';
-  return `<div class="opt ${c} ${p==null?'wave':'lock'}" ${act}><span class="n">${k===q.ans&&p!=null?'✓':MARK[j]}</span><span>${esc(o)}</span></div>`}).join('');
+  return `<div class="opt ${c} ${p==null?'wave':'lock'}" ${act}><span class="n">${k===q.ans&&p!=null?'✓':k}</span><span>${esc(o)}</span></div>`}).join('');
  let ex='';
  if(p!=null){const ok=p===q.ans;
-  ex=`<div class="exp"><div class="verdict ${ok?'ok':'no'}"><i>${ok?'check_circle':'cancel'}</i>${ok?'정답이에요':'아쉬워요, 정답은 '+MARK[q.ans-1]}</div><div class="t">${esc(q.exp)}</div>${flagHtml(q)}</div>
+  ex=`<div class="exp"><div class="verdict ${ok?'ok':'no'}"><i>${ok?'check_circle':'cancel'}</i>${ok?'정답이에요':'아쉬워요, 정답은 '+MARK[q.ans-1]}</div><div class="t">${expText(q)}</div>${flagHtml(q)}</div>
   <div class="stick"><button data-act="next"><span>${quiz.i<n-1?'다음 문제':'결과 보기'}</span><i>arrow_forward</i></button></div>`}
  const title=quiz.mode==='ses'?SES[quiz.si].n+' 문제':'오답 다시 풀기';
  return `<div class="qbar"><button class="circle transparent" data-act="quit" aria-label="그만 풀기"><i>close</i></button><progress value="${quiz.i+(p!=null?1:0)}" max="${n}"></progress><span class="label">${quiz.i+1}/${n}</span></div>
@@ -237,8 +239,8 @@ function rResult(){
 function card(id){
  const q=Q[id],h=st.hist[id],mine=quiz&&picked(id);
  return `<details class="w"><summary><i>${SUB[q.k].ic}</i><span class="max">${esc(q.topic)} <span class="label">· ${esc(SUB[q.k].n)}</span></span><i>expand_more</i></summary><div class="qt">${esc(q.q)}</div>${boxHtml(q)}
- <div class="opts">${q.opts.map((o,j)=>`<div class="opt ${j+1===q.ans?'ok':j+1===mine?'no':'dim'}"><span class="n">${MARK[j]}</span><span>${esc(o)}</span></div>`).join('')}</div>
- <div class="exp"><div class="t">${esc(q.exp)}</div>${flagHtml(q)}${h?`<div class="label" style="margin-top:8px">지금까지 ${h.n}번 풀어 ${h.c}번 맞혔어요</div>`:''}</div></details>`;
+ <div class="opts">${q.opts.map((o,j)=>`<div class="opt ${j+1===q.ans?'ok':j+1===mine?'no':'dim'}"><span class="n">${j+1}</span><span>${esc(o)}</span></div>`).join('')}</div>
+ <div class="exp"><div class="t">${expText(q)}</div>${flagHtml(q)}${h?`<div class="label" style="margin-top:8px">지금까지 ${h.n}번 풀어 ${h.c}번 맞혔어요</div>`:''}</div></details>`;
 }
 function rWrong(){
  const ids=wrongIds();

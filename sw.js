@@ -1,5 +1,5 @@
 // 하루중개사 오프라인 저장: 한 번 열면 인터넷 없이도 열려요
-const CACHE='haru-v2';
+const CACHE='haru-v3';
 const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
  'beer/beer.min.css','beer/material-symbols-rounded.woff2',
  'data/gae.json','data/min.json','data/jung.json','data/gong.json','data/sise.json'];
