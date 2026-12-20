@@ -5,36 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>하루중개사</title>
 <meta name="claude:search" content="하루중개사는 공인중개사 시험 대비 문제집 앱입니다. 부동산학개론, 민법, 중개사법령, 부동산공법, 공시법·세법 다섯 과목에서 자주 출제되는 유형의 문제를 과목마다 하루 10문제씩 아침·점심·저녁 세 번에 나눠 풀고 바로 해설을 봅니다. 머티리얼 디자인 모바일 앱 화면에 오답노트, 학습 기록, 연속 학습일이 있습니다.">
-<meta name="theme-color" content="#ff8a00">
+<meta name="theme-color" content="#f37021">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="beer/beer.min.css">
 <style>
-/* 하루중개사 색: 밝은 주황 계열 Material 3 팔레트 */
+/* 하루중개사 색: 오렌지 바탕(#f37021)에 브라운 강조 */
 :root,body.light{
---primary:#ff8a00;--on-primary:#2b1500;--primary-container:#ffe3c7;--on-primary-container:#3a1a00;
---secondary:#7a5a3e;--on-secondary:#fff;--secondary-container:#ffebd9;--on-secondary-container:#2c1708;
+--brand:#f37021;
+--primary:#4a2511;--on-primary:#fff;--primary-container:#4a2511;--on-primary-container:#ffe9d6;
+--secondary:#7a5a3e;--on-secondary:#fff;--secondary-container:#ffe3cc;--on-secondary-container:#2c1708;
 --tertiary:#5d6400;--on-tertiary:#fff;--tertiary-container:#e2ea9c;--on-tertiary-container:#1a1e00;
 --error:#ba1a1a;--on-error:#fff;--error-container:#ffdad6;--on-error-container:#410002;
---background:#fffbf7;--on-background:#221a14;--surface:#fffbf7;--on-surface:#221a14;
---surface-variant:#f3e0d2;--on-surface-variant:#52443a;--outline:#85736a;--outline-variant:#d8c3b5;
+--background:#f37021;--on-background:#1f1100;--surface:#f37021;--on-surface:#1f1100;
+--surface-variant:#f3e0d2;--on-surface-variant:#3d1f08;--outline:#4a2511;--outline-variant:#e8cdb8;
 --inverse-surface:#382e28;--inverse-on-surface:#ffede2;--inverse-primary:#ffb870;
---surface-dim:#e7d7cc;--surface-bright:#fffbf7;--surface-container-lowest:#fff;--surface-container-low:#fff4eb;
---surface-container:#fcede2;--surface-container-high:#f6e6da;--surface-container-highest:#f0e0d4;
+--surface-dim:#e7d7cc;--surface-bright:#fffbf7;--surface-container-lowest:#fff;--surface-container-low:#fff8f2;
+--surface-container:#ffefe3;--surface-container-high:#ffe6d4;--surface-container-highest:#ffdcc4;
+--card-ink:#221a14;--card-muted:#5c4a3e;
 --ok:#1b6d3a;--on-ok:#fff;--ok-container:#c8f0d0;--on-ok-container:#00210c;
 --warn-container:#e2ea9c;--on-warn-container:#1a1e00;--accent-text:#b84a00}
 body.dark{
---primary:#ff9a3d;--on-primary:#2b1500;--primary-container:#6b3500;--on-primary-container:#ffdcc0;
---secondary:#e2c0a6;--on-secondary:#412b1a;--secondary-container:#5a412f;--on-secondary-container:#ffdcc4;
+--brand:#f37021;
+--primary:#6b3a1a;--on-primary:#fff;--primary-container:#4a2511;--on-primary-container:#ffe9d6;
+--secondary:#e2c0a6;--on-secondary:#412b1a;--secondary-container:#4a3426;--on-secondary-container:#ffdcc4;
 --tertiary:#c6ce82;--on-tertiary:#2e3300;--tertiary-container:#444b00;--on-tertiary-container:#e2ea9c;
 --error:#ffb4ab;--on-error:#690005;--error-container:#93000a;--on-error-container:#ffdad6;
---background:#1c1410;--on-background:#f1dfd4;--surface:#1c1410;--on-surface:#f1dfd4;
---surface-variant:#52443a;--on-surface-variant:#d8c3b5;--outline:#a08d82;--outline-variant:#52443a;
+--background:#f37021;--on-background:#1f1100;--surface:#f37021;--on-surface:#1f1100;
+--surface-variant:#52443a;--on-surface-variant:#3d1f08;--outline:#4a2511;--outline-variant:#4e3e33;
 --inverse-surface:#f1dfd4;--inverse-on-surface:#382e28;--inverse-primary:#b84a00;
---surface-dim:#1c1410;--surface-bright:#443a34;--surface-container-lowest:#160f0b;--surface-container-low:#251c17;
---surface-container:#29201b;--surface-container-high:#342a25;--surface-container-highest:#3f352f;
+--surface-dim:#1c1410;--surface-bright:#443a34;--surface-container-lowest:#1a120e;--surface-container-low:#241914;
+--surface-container:#2c211b;--surface-container-high:#362a23;--surface-container-highest:#41342c;
+--card-ink:#f1dfd4;--card-muted:#d8c3b5;
 --ok:#8fd9a0;--on-ok:#003918;--ok-container:#00522a;--on-ok-container:#abf5bb;
 --warn-container:#444b00;--on-warn-container:#e2ea9c;--accent-text:#ffb870}
 body{--font:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;--font-icon:"Material Symbols Rounded";word-break:keep-all;overflow-wrap:anywhere}
@@ -111,6 +115,18 @@ nav.bottom a{white-space:nowrap}
 #splash .ssub{font-size:.9rem;color:var(--on-surface-variant);margin-top:-6px}
 #splash.out{opacity:0;pointer-events:none}
 nav[hidden]{display:none!important}
+/* 카드 안은 카드 글자색, 바탕(오렌지) 위는 진한 갈색 글자 */
+.card,.sesc,.chc,.tcard,.stat,.days,details.w,.exp,.doc .sect,.opt,.qbox,.search,.empty,nav.bottom{--on-surface:var(--card-ink);--on-surface-variant:var(--card-muted);color:var(--card-ink)}
+.empty{background:var(--surface-container-low)}
+nav.bottom{background:var(--surface-container-low)!important}
+.hero,.doc .examb{--on-surface:var(--on-primary-container);--on-surface-variant:#f5cdb0}
+.hero progress,progress{color:var(--brand)}
+.days i{background:var(--brand)!important}
+.sesc.now{border-color:var(--primary)}
+.top .logo{background:var(--primary);color:#fff}
+#splash svg{box-shadow:0 0 0 4px #fff,0 10px 28px rgba(74,37,17,.35)!important}
+.opt.dim{opacity:.7}
+
 .top h6{flex:1}
 .subj{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
 .subj .chip{flex:none;cursor:pointer}
@@ -143,7 +159,7 @@ nav.bottom .badge{font-size:.7rem}
 </style>
 </head>
 <body class="light">
-<div id="splash"><svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#ff8a00"/><g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="round"><path d="M20 47 50 22 80 47"/><path d="M27 43V75H73V43"/><path d="M38 56l10 10 17-19" stroke-width="6.3"/></g></svg><div class="sname">오늘의중개사</div><div class="ssub">하루 10문제로 끝내는 공인중개사</div></div>
+<div id="splash"><svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#f37021"/><g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="round"><path d="M20 47 50 22 80 47"/><path d="M27 43V75H73V43"/><path d="M38 56l10 10 17-19" stroke-width="6.3"/></g></svg><div class="sname">오늘의중개사</div><div class="ssub">하루 10문제로 끝내는 공인중개사</div></div>
 <main id="app"></main>
 <nav class="bottom" id="nav" hidden>
 <a data-act="tab" data-v="home"><i>today</i><span>오늘</span></a>
