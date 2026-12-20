@@ -1,6 +1,6 @@
 // 하루중개사 오프라인 저장: 한 번 열면 인터넷 없이도 열려요.
 // 화면(index.html)과 문제는 인터넷이 되면 늘 새로 받고, 안 되면 저장해 둔 것을 써요.
-const CACHE='haru-v5';
+const CACHE='haru-v6';
 const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png',
  'beer/beer.min.css','beer/material-symbols-rounded.woff2',
  'data/gae.json','data/min.json','data/jung.json','data/gong.json','data/sise.json',
