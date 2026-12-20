@@ -106,6 +106,33 @@ details.w .exp{margin-bottom:14px}
 textarea{font:16px/1.4 var(--font)}
 nav.bottom a{white-space:nowrap}
 nav[hidden]{display:none!important}
+.top h6{flex:1}
+.subj{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
+.subj .chip{flex:none;cursor:pointer}
+.subj .chip.on{background:var(--secondary-container);color:var(--on-secondary-container);border-color:transparent;font-weight:700}
+.chc{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);margin-bottom:10px;cursor:pointer;white-space:normal}
+.chc .no{flex:none;inline-size:40px;block-size:40px;border-radius:14px;display:grid;place-items:center;background:var(--primary-container);color:var(--on-primary-container);font-weight:800}
+.chc.read .no{background:var(--ok-container);color:var(--on-ok-container)}
+.chc .max{flex:1}
+.chc b{display:block;font-size:1.02rem}
+.back{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.doc h5{margin:4px 0 6px;font-weight:800;line-height:1.3}
+.doc .lead{color:var(--on-surface-variant);margin-bottom:14px;white-space:normal}
+.doc .sect{border-radius:20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);padding:14px 18px;margin-bottom:12px}
+.doc .sect h6{margin:0 0 8px;font-weight:800;color:var(--primary)}
+.doc ul{margin:0;padding-inline-start:1.1rem}
+.doc li{margin:6px 0;line-height:1.65;white-space:normal}
+.doc .examb{border-radius:20px;background:var(--primary-container);color:var(--on-primary-container);padding:14px 18px;margin-bottom:12px}
+.doc .examb h6{margin:0 0 8px;font-weight:800;display:flex;gap:6px;align-items:center}
+.tcard{border-radius:16px;background:var(--surface-container-low);border:1px solid var(--outline-variant);padding:12px 16px;margin-bottom:10px;white-space:normal}
+.tcard b{font-size:1.05rem}
+.tcard .d{margin-top:4px;line-height:1.6}
+.tcard .ex{margin-top:4px;font-size:.92rem;color:var(--on-surface-variant)}
+.tcard a{color:var(--primary);font-size:.9rem;font-weight:600;cursor:pointer;display:inline-block;margin-top:6px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--outline);border-radius:28px;padding:0 16px;block-size:52px;background:var(--surface-container-lowest);margin-bottom:10px}
+.search input{all:unset;flex:1;font:16px var(--font);color:var(--on-surface)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btnrow button{flex:1;min-inline-size:140px}
 nav.bottom .badge{font-size:.7rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -114,9 +141,10 @@ nav.bottom .badge{font-size:.7rem}
 <main id="app"><p class="label">문제를 불러오는 중이에요…</p></main>
 <nav class="bottom" id="nav" hidden>
 <a data-act="tab" data-v="home"><i>today</i><span>오늘</span></a>
+<a data-act="tab" data-v="book"><i>local_library</i><span>교재</span></a>
+<a data-act="tab" data-v="terms"><i>menu_book</i><span>용어집</span></a>
 <a data-act="tab" data-v="wrong"><i>replay</i><span>오답노트</span></a>
 <a data-act="tab" data-v="stats"><i>bar_chart</i><span>기록</span></a>
-<a data-act="tab" data-v="set"><i>settings</i><span>설정</span></a>
 </nav>
 <script>
 {
@@ -135,7 +163,8 @@ const S=[
 const SUB=Object.fromEntries(S.map(s=>[s.k,s]));
 const SES=[{n:'아침',r:[0,4],h:'출근 전',ic:'wb_twilight'},{n:'점심',r:[4,7],h:'점심 시간',ic:'lunch_dining'},{n:'저녁',r:[7,10],h:'하루 마무리',ic:'dark_mode'}];
 const PER=10,KEY='kjg-study-v1',MARK='①②③④⑤';
-const B={},Q={};
+const B={},Q={},N={},T={},CH={};
+let chap=null,tk='all',tq='';
 let st=load(),view='home',quiz=null,dbRef=null,dbTimer=null,sync='이 기기에 저장돼요',resetArm=false;
 const app=document.getElementById('app'),nav=document.getElementById('nav');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -176,12 +205,12 @@ const nowSes=()=>{const h=new Date().getHours();return h<11?0:h<17?1:2};
 const wrongIds=()=>S.filter(s=>st.on[s.k]).flatMap(s=>(B[s.k]||[]).filter(q=>st.hist[q.id]&&st.hist[q.id].last===false).map(q=>q.id));
 
 /* ---------- 화면 ---------- */
-const bar=()=>`<div class="top"><span class="logo"><i>home_work</i></span><h6>하루중개사</h6></div>`;
+const bar=()=>`<div class="top"><span class="logo"><i>home_work</i></span><h6>하루중개사</h6><button class="circle transparent" data-act="tab" data-v="set" aria-label="설정"><i>settings</i></button></div>`;
 function render(){
  nav.hidden=view==='quiz'||view==='result';
- for(const b of nav.querySelectorAll('a')){b.classList.toggle('active',b.dataset.v===view);
+ for(const b of nav.querySelectorAll('a')){b.classList.toggle('active',b.dataset.v===(view==='ch'?'book':view));
   if(b.dataset.v==='wrong'){const n=wrongIds().length;b.innerHTML='<i>replay</i><span>오답노트</span>'+(n?'<span class="badge">'+n+'</span>':'')}}
- app.innerHTML=({home:rHome,quiz:rQuiz,result:rResult,wrong:rWrong,stats:rStats,set:rSet}[view]||rHome)();
+ app.innerHTML=({home:rHome,quiz:rQuiz,result:rResult,wrong:rWrong,stats:rStats,set:rSet,book:rBook,ch:rCh,terms:rTerms}[view]||rHome)();
  if(view!=='quiz')window.scrollTo(0,0);
 }
 function rHome(){
@@ -217,7 +246,7 @@ function rQuiz(){
  if(p!=null){const ok=p===q.ans;
   ex=`<div class="exp"><div class="verdict ${ok?'ok':'no'}"><i>${ok?'check_circle':'cancel'}</i>${ok?'정답이에요':'아쉬워요, 정답은 '+MARK[q.ans-1]}</div><div class="t">${expText(q)}</div>${flagHtml(q)}</div>
   <div class="stick"><button data-act="next"><span>${quiz.i<n-1?'다음 문제':'결과 보기'}</span><i>arrow_forward</i></button></div>`}
- const title=quiz.mode==='ses'?SES[quiz.si].n+' 문제':'오답 다시 풀기';
+ const title=quiz.mode==='ses'?SES[quiz.si].n+' 문제':quiz.mode==='prac'?'교재 연습 문제':'오답 다시 풀기';
  return `<div class="qbar"><button class="circle transparent" data-act="quit" aria-label="그만 풀기"><i>close</i></button><progress value="${quiz.i+(p!=null?1:0)}" max="${n}"></progress><span class="label">${quiz.i+1}/${n}</span></div>
  <div class="chips"><span class="chip sub"><i>${s.ic}</i>${esc(s.n)}</span>${freqChip(q)}<span class="chip">${esc(q.topic)}</span></div>
  <div class="label">${esc(title)}</div><div class="qt">${esc(q.q)}</div>${boxHtml(q)}
@@ -229,12 +258,12 @@ function rResult(){
  const by=S.map(s=>{const m=ids.filter(id=>Q[id].k===s.k);if(!m.length)return'';const g=m.filter(id=>picked(id)===Q[id].ans).length;
   return `<li><i>${s.ic}</i><div class="max">${esc(s.n)}</div><b>${g}/${m.length}</b></li>`}).join('');
  const wr=ids.filter(id=>picked(id)!=null&&picked(id)!==Q[id].ans);
- return `<div class="hero"><div class="label">${quiz.mode==='ses'?SES[quiz.si].n+' 문제 결과':'오답 다시 풀기 결과'}</div>
+ return `<div class="hero"><div class="label">${quiz.mode==='ses'?SES[quiz.si].n+' 문제 결과':quiz.mode==='prac'?'교재 연습 문제 결과':'오답 다시 풀기 결과'}</div>
  <div style="display:flex;align-items:flex-end;gap:8px;margin-top:8px"><span class="num">${got}</span><span class="label" style="padding-bottom:6px">/ ${ids.length} 정답 · ${pct(got,ids.length)}점</span></div><progress value="${got}" max="${ids.length}"></progress>
  ${doneN<ids.length?`<div class="label" style="margin-top:8px">${ids.length-doneN}문제는 아직 안 풀었어요.</div>`:''}</div>
  <div class="card"><ul class="list">${by}</ul></div>
  <div class="sec">틀린 문제 ${wr.length}개</div>${wr.length?wr.map(card).join('')+'<p class="note">틀린 문제는 오답노트에 모여요. 다시 풀어서 맞히면 빠져요.</p>':'<div class="empty"><i>celebration</i>틀린 문제가 없어요.</div>'}
- <div class="stick"><button data-act="home"><i>home</i><span>처음으로</span></button></div>`;
+ <div class="stick">${quiz.mode==='prac'&&quiz.ch?`<button data-act="ch" data-id="${esc(quiz.ch)}"><i>local_library</i><span>교재로 돌아가기</span></button>`:`<button data-act="home"><i>home</i><span>처음으로</span></button>`}</div>`;
 }
 function card(id){
  const q=Q[id],h=st.hist[id],mine=quiz&&picked(id);
@@ -252,6 +281,39 @@ function rWrong(){
 function streak(){let n=0;const d=new Date();const has=k=>Object.keys(st.days[k]?.ans||{}).length>0;
  if(!has(ymd(d)))d.setDate(d.getDate()-1);
  while(has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+const chQids=c=>{const set=new Set(c.qtopics||[]);return (B[c.k]||[]).filter(q=>set.has(q.topic)).map(q=>q.id)};
+const subjChips=(act,cur,all)=>`<div class="subj">${all?`<span class="chip ${cur==='all'?'on':''}" data-act="${act}" data-k="all">전체</span>`:''}${S.map(s=>`<span class="chip ${cur===s.k?'on':''}" data-act="${act}" data-k="${s.k}"><i>${s.ic}</i>${esc(s.n)}</span>`).join('')}</div>`;
+function rBook(){
+ const k=st.bk||'gae',chs=(N[k]?.chapters)||[],rd=st.read||{};
+ const nread=S.reduce((a,s)=>a+((N[s.k]?.chapters)||[]).filter(c=>rd[c.id]).length,0),ntot=S.reduce((a,s)=>a+((N[s.k]?.chapters)||[]).length,0);
+ const list=chs.length?chs.map((c,i)=>{const n=chQids(c).length;return `<div class="chc ${rd[c.id]?'read':''}" data-act="ch" data-id="${esc(c.id)}" role="button" tabindex="0"><span class="no">${rd[c.id]?'<i>check</i>':i+1}</span><div class="max"><b>${esc(c.title)}</b><div class="label">${esc(c.summary)}</div><div class="label">관련 문제 ${n}개${rd[c.id]?' · 읽음':''}</div></div><i>chevron_right</i></div>`}).join(''):'<div class="empty"><i>hourglass_empty</i>이 과목 교재를 준비 중이에요.</div>';
+ return bar()+`<div class="hero"><h4>교재</h4><div class="label">처음 공부하는 분을 위해 과목별로 쉬운 말로 정리했어요 · ${nread}/${ntot}장 읽음</div></div>${subjChips('bsub',k,false)}${list}
+ <p class="note">출판사 교재를 옮긴 것이 아니라, 자주 출제되는 내용을 바탕으로 새로 정리한 학습 노트예요. 2026년 12월 시행 법령 기준이에요.</p>`;
+}
+function rCh(){
+ const c=CH[chap];if(!c){view='book';return rBook()}
+ const chs=N[c.k].chapters,i=chs.indexOf(c),ids=chQids(c),rd=(st.read||{})[c.id],terms=(T[c.k]||[]).filter(t=>t.ch===c.id);
+ return `<div class="back"><button class="circle transparent" data-act="tab" data-v="book" aria-label="교재 목록"><i>arrow_back</i></button><span class="label">${esc(SUB[c.k].n)} · ${i+1}장</span></div>
+ <div class="doc"><h5>${esc(c.title)}</h5><div class="lead">${esc(c.summary)}</div>
+ ${c.sections.map(x=>`<div class="sect"><h6>${esc(x.h)}</h6><ul>${x.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}
+ ${c.exam&&c.exam.length?`<div class="examb"><h6><i>local_fire_department</i>시험 포인트</h6><ul>${c.exam.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`:''}
+ ${c.flag?`<div class="flag"><i>info</i><span>최근 개정 확인 필요: ${esc(c.flag)}</span></div>`:''}
+ ${terms.length?`<div class="sec">이 장의 용어 ${terms.length}개</div>${terms.map(termCard).join('')}`:''}</div>
+ <div class="btnrow">${ids.length?`<button data-act="prac" data-id="${esc(c.id)}"><i>quiz</i><span>관련 문제 ${ids.length}개 풀기</span></button>`:''}<button class="${rd?'border':'secondary-container'}" data-act="read" data-id="${esc(c.id)}"><i>${rd?'check_circle':'done'}</i><span>${rd?'읽음 표시됨':'다 읽었어요'}</span></button></div>
+ <div class="btnrow">${i>0?`<button class="border" data-act="ch" data-id="${esc(chs[i-1].id)}"><i>chevron_left</i><span>이전 장</span></button>`:''}${i<chs.length-1?`<button class="border" data-act="ch" data-id="${esc(chs[i+1].id)}"><span>다음 장</span><i>chevron_right</i></button>`:''}</div>`;
+}
+function termCard(t){return `<div class="tcard"><b>${esc(t.t)}</b>${view==='terms'?` <span class="label">· ${esc(SUB[t.k].n)}</span>`:''}<div class="d">${esc(t.d)}</div>${t.ex?`<div class="ex">예: ${esc(t.ex)}</div>`:''}${view==='terms'&&CH[t.ch]?`<a data-act="ch" data-id="${esc(t.ch)}">교재에서 보기 ›</a>`:''}</div>`}
+function termList(){
+ const q=tq.trim().toLowerCase();
+ const all=S.filter(s=>tk==='all'||tk===s.k).flatMap(s=>T[s.k]||[]);
+ const hit=q?all.filter(t=>(t.t+' '+t.d+' '+(t.ex||'')).toLowerCase().includes(q)):all;
+ return hit.length?`<div class="label" style="margin:0 4px 8px">${hit.length}개</div>`+hit.map(termCard).join(''):'<div class="empty"><i>search_off</i>찾는 용어가 없어요.</div>';
+}
+function rTerms(){
+ const n=S.reduce((a,s)=>a+(T[s.k]||[]).length,0);
+ return bar()+`<div class="hero"><h4>용어집</h4><div class="label">시험에 꼭 나오는 용어 ${n}개를 쉬운 말로 풀었어요</div></div>
+ <label class="search"><i>search</i><input id="tq" type="search" placeholder="용어나 뜻으로 찾기" value="${esc(tq)}" autocomplete="off"></label>${subjChips('tsub',tk,true)}<div id="tlist">${termList()}</div>`;
+}
 function rStats(){
  const rows=S.map(s=>{const pool=B[s.k]||[],seen=pool.filter(q=>st.hist[q.id]),tn=seen.reduce((a,q)=>a+st.hist[q.id].n,0),tc=seen.reduce((a,q)=>a+st.hist[q.id].c,0),left=pool.length-seen.length;
   return `<li><i>${s.ic}</i><div class="max"><div>${esc(s.n)}${st.on[s.k]?'':' <span class="label">(쉬는 중)</span>'}</div>
@@ -293,7 +355,7 @@ function answer(n){
  document.querySelector('.exp')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }
 function exportCode(){
- const t=JSON.stringify({v:1,on:st.on,hist:st.hist,days:st.days[today()]?{[today()]:st.days[today()]}:{}});
+ const t=JSON.stringify({v:1,on:st.on,read:st.read||{},hist:st.hist,days:st.days[today()]?{[today()]:st.days[today()]}:{}});
  const code='HJ1.'+btoa(unescape(encodeURIComponent(t)));const box=document.getElementById('pcode'),m=document.getElementById('pmsg');
  const show=()=>{box.value=code;box.select();m.textContent='코드를 길게 눌러 복사하세요.'};
  try{navigator.clipboard.writeText(code).then(()=>{m.textContent='진도 코드를 복사했어요. 다른 쪽 설정에 붙여 넣으세요.'},show)}catch(e){show()}
@@ -304,7 +366,7 @@ function importCode(){
   const r=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));if(r.v!==1||typeof r.hist!=='object')throw 0;
   for(const[id,h]of Object.entries(r.hist)){const c=st.hist[id];if(!c||(h.at||0)>(c.at||0))st.hist[id]=h}
   for(const[d,v]of Object.entries(r.days||{}))if(!st.days[d])st.days[d]=v;
-  if(r.on)st.on=r.on;save();render();document.getElementById('pmsg').textContent='진도를 불러왔어요.'}
+  if(r.on)st.on=r.on;if(r.read)st.read=Object.assign(st.read||{},r.read);save();render();document.getElementById('pmsg').textContent='진도를 불러왔어요.'}
  catch(e){m.textContent='코드를 읽지 못했어요. 처음부터 끝까지 다 붙여 넣었는지 확인해 주세요.'}
 }
 document.addEventListener('click',e=>{
@@ -318,12 +380,20 @@ document.addEventListener('click',e=>{
  else if(a==='quit'){view=quiz.ids.some(id=>picked(id)!=null)?'result':'home';render()}
  else if(a==='home'){view='home';quiz=null;render()}
  else if(a==='redo'){const ids=wrongIds();if(ids.length){quiz={mode:'wrong',ids,i:0,picked:{}};view='quiz';render();window.scrollTo(0,0)}}
+ else if(a==='bsub'){st.bk=b.dataset.k;save();render()}
+ else if(a==='ch'){chap=b.dataset.id;view='ch';quiz=null;render();window.scrollTo(0,0)}
+ else if(a==='read'){st.read=st.read||{};if(st.read[b.dataset.id])delete st.read[b.dataset.id];else st.read[b.dataset.id]=1;save();render()}
+ else if(a==='prac'){const c=CH[b.dataset.id];const ids=c?chQids(c):[];if(ids.length){quiz={mode:'prac',ids,i:0,picked:{},ch:c.id};view='quiz';render();window.scrollTo(0,0)}}
+ else if(a==='tsub'){tk=b.dataset.k;render()}
  else if(a==='exp')exportCode();
  else if(a==='imp')importCode();
  else if(a==='reset'){if(!resetArm){resetArm=true;render()}else{resetArm=false;const on=st.on;st=fresh();st.on=on;save();view='home';render()}}
 });
 document.addEventListener('keydown',e=>{
- if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.opt[data-act]')){e.preventDefault();e.target.click()}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.opt[data-act],.chc[data-act]')){e.preventDefault();e.target.click()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id!=='tq')return;tq=e.target.value;const l=document.getElementById('tlist');if(l)l.innerHTML=termList();
 });
 document.addEventListener('change',e=>{
  const t=e.target;if(t.dataset?.act!=='tog')return;st.on[t.dataset.k]=t.checked;save();render();
@@ -333,10 +403,14 @@ document.addEventListener('change',e=>{
 async function boot(){
  try{
   await Promise.all(S.map(s=>fetch('data/'+s.k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{B[s.k]=a;for(const q of a){q.k=s.k;Q[q.id]=q}})));
+  await Promise.all(S.flatMap(s=>[
+   fetch('data/notes_'+s.k+'.json').then(r=>r.ok?r.json():null).then(o=>{if(o&&o.chapters){N[s.k]=o;for(const c of o.chapters){c.k=s.k;CH[c.id]=c}}}).catch(()=>{}),
+   fetch('data/terms_'+s.k+'.json').then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a)){T[s.k]=a;for(const t of a)t.k=s.k}}).catch(()=>{})]));
  }catch(e){app.innerHTML='<div class="empty"><i>wifi_off</i>문제를 불러오지 못했어요. 화면을 새로 고쳐 주세요.</div>';return}
  prune();
  if(view==='quiz'&&!(quiz&&quiz.ids?.every(id=>Q[id])))view='home';
  if(view==='result'&&!quiz)view='home';
+ if(view==='ch'&&!CH[chap])view='book';
  render();connectDb();
 }
 async function connectDb(){
@@ -356,8 +430,8 @@ async function connectDb(){
  }catch(e){}
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({view,quiz}));
-function start(d){if(d&&d.view){view=d.view;quiz=d.quiz||null}boot()}
+hot?.snapshot?.(()=>({view,quiz,chap}));
+function start(d){if(d&&d.view){view=d.view;quiz=d.quiz||null;chap=d.chap||null}boot()}
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
