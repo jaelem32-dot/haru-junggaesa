@@ -5,38 +5,38 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>하루중개사</title>
 <meta name="claude:search" content="하루중개사는 공인중개사 시험 대비 문제집 앱입니다. 부동산학개론, 민법, 중개사법령, 부동산공법, 공시법·세법 다섯 과목에서 자주 출제되는 유형의 문제를 과목마다 하루 10문제씩 아침·점심·저녁 세 번에 나눠 풀고 바로 해설을 봅니다. 머티리얼 디자인 모바일 앱 화면에 오답노트, 학습 기록, 연속 학습일이 있습니다.">
-<meta name="theme-color" content="#b3261e">
+<meta name="theme-color" content="#ff8a00">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="beer/beer.min.css">
 <style>
-/* 하루중개사 색: 빨간 계열 Material 3 팔레트 */
+/* 하루중개사 색: 밝은 주황 계열 Material 3 팔레트 */
 :root,body.light{
---primary:#b3261e;--on-primary:#fff;--primary-container:#ffdad5;--on-primary-container:#410e0b;
---secondary:#775652;--on-secondary:#fff;--secondary-container:#ffdad5;--on-secondary-container:#2c1512;
---tertiary:#705c2e;--on-tertiary:#fff;--tertiary-container:#fbdfa6;--on-tertiary-container:#251a00;
+--primary:#ff8a00;--on-primary:#2b1500;--primary-container:#ffe3c7;--on-primary-container:#3a1a00;
+--secondary:#7a5a3e;--on-secondary:#fff;--secondary-container:#ffebd9;--on-secondary-container:#2c1708;
+--tertiary:#5d6400;--on-tertiary:#fff;--tertiary-container:#e2ea9c;--on-tertiary-container:#1a1e00;
 --error:#ba1a1a;--on-error:#fff;--error-container:#ffdad6;--on-error-container:#410002;
---background:#fff8f7;--on-background:#231918;--surface:#fff8f7;--on-surface:#231918;
---surface-variant:#f5ddda;--on-surface-variant:#534341;--outline:#857371;--outline-variant:#d8c2bf;
---inverse-surface:#392e2d;--inverse-on-surface:#ffedea;--inverse-primary:#ffb4ab;
---surface-dim:#e8d6d3;--surface-bright:#fff8f7;--surface-container-lowest:#fff;--surface-container-low:#fff0ee;
---surface-container:#fceae7;--surface-container-high:#f6e4e2;--surface-container-highest:#f1dedc;
+--background:#fffbf7;--on-background:#221a14;--surface:#fffbf7;--on-surface:#221a14;
+--surface-variant:#f3e0d2;--on-surface-variant:#52443a;--outline:#85736a;--outline-variant:#d8c3b5;
+--inverse-surface:#382e28;--inverse-on-surface:#ffede2;--inverse-primary:#ffb870;
+--surface-dim:#e7d7cc;--surface-bright:#fffbf7;--surface-container-lowest:#fff;--surface-container-low:#fff4eb;
+--surface-container:#fcede2;--surface-container-high:#f6e6da;--surface-container-highest:#f0e0d4;
 --ok:#1b6d3a;--on-ok:#fff;--ok-container:#c8f0d0;--on-ok-container:#00210c;
---warn-container:#fbdfa6;--on-warn-container:#251a00}
+--warn-container:#e2ea9c;--on-warn-container:#1a1e00;--accent-text:#b84a00}
 body.dark{
---primary:#ffb4ab;--on-primary:#690005;--primary-container:#8c1d18;--on-primary-container:#ffdad6;
---secondary:#e7bdb7;--on-secondary:#442926;--secondary-container:#5d3f3b;--on-secondary-container:#ffdad5;
---tertiary:#dfc38c;--on-tertiary:#3e2e04;--tertiary-container:#574419;--on-tertiary-container:#fbdfa6;
+--primary:#ff9a3d;--on-primary:#2b1500;--primary-container:#6b3500;--on-primary-container:#ffdcc0;
+--secondary:#e2c0a6;--on-secondary:#412b1a;--secondary-container:#5a412f;--on-secondary-container:#ffdcc4;
+--tertiary:#c6ce82;--on-tertiary:#2e3300;--tertiary-container:#444b00;--on-tertiary-container:#e2ea9c;
 --error:#ffb4ab;--on-error:#690005;--error-container:#93000a;--on-error-container:#ffdad6;
---background:#1a1110;--on-background:#f1dedc;--surface:#1a1110;--on-surface:#f1dedc;
---surface-variant:#534341;--on-surface-variant:#d8c2bf;--outline:#a08c8a;--outline-variant:#534341;
---inverse-surface:#f1dedc;--inverse-on-surface:#392e2d;--inverse-primary:#b3261e;
---surface-dim:#1a1110;--surface-bright:#423735;--surface-container-lowest:#140c0b;--surface-container-low:#231918;
---surface-container:#271d1c;--surface-container-high:#322826;--surface-container-highest:#3d3231;
+--background:#1c1410;--on-background:#f1dfd4;--surface:#1c1410;--on-surface:#f1dfd4;
+--surface-variant:#52443a;--on-surface-variant:#d8c3b5;--outline:#a08d82;--outline-variant:#52443a;
+--inverse-surface:#f1dfd4;--inverse-on-surface:#382e28;--inverse-primary:#b84a00;
+--surface-dim:#1c1410;--surface-bright:#443a34;--surface-container-lowest:#160f0b;--surface-container-low:#251c17;
+--surface-container:#29201b;--surface-container-high:#342a25;--surface-container-highest:#3f352f;
 --ok:#8fd9a0;--on-ok:#003918;--ok-container:#00522a;--on-ok-container:#abf5bb;
---warn-container:#574419;--on-warn-container:#fbdfa6}
+--warn-container:#444b00;--on-warn-container:#e2ea9c;--accent-text:#ffb870}
 body{--font:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;--font-icon:"Material Symbols Rounded";word-break:keep-all;overflow-wrap:anywhere}
 main{max-inline-size:720px;margin:0 auto;inline-size:100%;padding:12px 16px 24px}
 .wrap{white-space:normal}
@@ -105,6 +105,11 @@ details.w .exp{margin-bottom:14px}
 .swl li{justify-content:space-between}
 textarea{font:16px/1.4 var(--font)}
 nav.bottom a{white-space:nowrap}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--surface);transition:opacity .35s}
+#splash svg{border-radius:22px;box-shadow:0 8px 24px rgba(255,138,0,.35)}
+#splash .sname{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;color:var(--on-surface)}
+#splash .ssub{font-size:.9rem;color:var(--on-surface-variant);margin-top:-6px}
+#splash.out{opacity:0;pointer-events:none}
 nav[hidden]{display:none!important}
 .top h6{flex:1}
 .subj{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
@@ -119,7 +124,7 @@ nav[hidden]{display:none!important}
 .doc h5{margin:4px 0 6px;font-weight:800;line-height:1.3}
 .doc .lead{color:var(--on-surface-variant);margin-bottom:14px;white-space:normal}
 .doc .sect{border-radius:20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);padding:14px 18px;margin-bottom:12px}
-.doc .sect h6{margin:0 0 8px;font-weight:800;color:var(--primary);font-size:1.08rem}
+.doc .sect h6{margin:0 0 8px;font-weight:800;color:var(--accent-text);font-size:1.08rem}
 .doc ul{margin:0;padding-inline-start:1.1rem}
 .doc li{margin:6px 0;line-height:1.65;white-space:normal}
 .doc .examb{border-radius:20px;background:var(--primary-container);color:var(--on-primary-container);padding:14px 18px;margin-bottom:12px}
@@ -128,7 +133,7 @@ nav[hidden]{display:none!important}
 .tcard b{font-size:1.05rem}
 .tcard .d{margin-top:4px;line-height:1.6}
 .tcard .ex{margin-top:4px;font-size:.92rem;color:var(--on-surface-variant)}
-.tcard a{color:var(--primary);font-size:.9rem;font-weight:600;cursor:pointer;display:inline-block;margin-top:6px}
+.tcard a{color:var(--accent-text);font-size:.9rem;font-weight:600;cursor:pointer;display:inline-block;margin-top:6px}
 .search{display:flex;align-items:center;gap:8px;border:1px solid var(--outline);border-radius:28px;padding:0 16px;block-size:52px;background:var(--surface-container-lowest);margin-bottom:10px}
 .search input{all:unset;flex:1;font:16px var(--font);color:var(--on-surface)}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -138,7 +143,8 @@ nav.bottom .badge{font-size:.7rem}
 </style>
 </head>
 <body class="light">
-<main id="app"><p class="label">문제를 불러오는 중이에요…</p></main>
+<div id="splash"><svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#ff8a00"/><g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="round"><path d="M20 47 50 22 80 47"/><path d="M27 43V75H73V43"/><path d="M38 56l10 10 17-19" stroke-width="6.3"/></g></svg><div class="sname">오늘의중개사</div><div class="ssub">하루 10문제로 끝내는 공인중개사</div></div>
+<main id="app"></main>
 <nav class="bottom" id="nav" hidden>
 <a data-act="tab" data-v="home"><i>today</i><span>오늘</span></a>
 <a data-act="tab" data-v="book"><i>local_library</i><span>교재</span></a>
@@ -167,6 +173,7 @@ const B={},Q={},N={},T={},CH={};
 let chap=null,tk='all',tq='';
 let st=load(),view='home',quiz=null,dbRef=null,dbTimer=null,sync='이 기기에 저장돼요',resetArm=false;
 const app=document.getElementById('app'),nav=document.getElementById('nav');
+const T0=Date.now();const hideSplash=()=>{const sp=document.getElementById('splash');if(!sp||sp.classList.contains('out'))return;setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),400)},Math.max(0,900-(Date.now()-T0)))};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>ymd(new Date());
@@ -406,12 +413,12 @@ async function boot(){
   await Promise.all(S.flatMap(s=>[
    fetch('data/notes_'+s.k+'.json').then(r=>r.ok?r.json():null).then(o=>{if(o&&o.chapters){N[s.k]=o;for(const c of o.chapters){c.k=s.k;CH[c.id]=c}}}).catch(()=>{}),
    fetch('data/terms_'+s.k+'.json').then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a)){T[s.k]=a;for(const t of a)t.k=s.k}}).catch(()=>{})]));
- }catch(e){app.innerHTML='<div class="empty"><i>wifi_off</i>문제를 불러오지 못했어요. 화면을 새로 고쳐 주세요.</div>';return}
+ }catch(e){app.innerHTML='<div class="empty"><i>wifi_off</i>문제를 불러오지 못했어요. 화면을 새로 고쳐 주세요.</div>';hideSplash();return}
  prune();
  if(view==='quiz'&&!(quiz&&quiz.ids?.every(id=>Q[id])))view='home';
  if(view==='result'&&!quiz)view='home';
  if(view==='ch'&&!CH[chap])view='book';
- render();connectDb();
+ render();hideSplash();connectDb();
 }
 async function connectDb(){
  try{
