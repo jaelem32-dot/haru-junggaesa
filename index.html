@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>하루중개사</title>
+<meta name="claude:search" content="하루중개사는 공인중개사 시험 대비 문제집 앱입니다. 부동산학개론, 민법, 중개사법령, 부동산공법, 공시법·세법 다섯 과목에서 자주 출제되는 유형의 문제를 과목마다 하루 10문제씩 아침·점심·저녁 세 번에 나눠 풀고 바로 해설을 봅니다. 머티리얼 디자인 모바일 앱 화면에 오답노트, 학습 기록, 연속 학습일이 있습니다.">
+<meta name="theme-color" content="#b3261e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="beer/beer.min.css">
+<style>
+/* 하루중개사 색: 빨간 계열 Material 3 팔레트 */
+:root,body.light{
+--primary:#b3261e;--on-primary:#fff;--primary-container:#ffdad5;--on-primary-container:#410e0b;
+--secondary:#775652;--on-secondary:#fff;--secondary-container:#ffdad5;--on-secondary-container:#2c1512;
+--tertiary:#705c2e;--on-tertiary:#fff;--tertiary-container:#fbdfa6;--on-tertiary-container:#251a00;
+--error:#ba1a1a;--on-error:#fff;--error-container:#ffdad6;--on-error-container:#410002;
+--background:#fff8f7;--on-background:#231918;--surface:#fff8f7;--on-surface:#231918;
+--surface-variant:#f5ddda;--on-surface-variant:#534341;--outline:#857371;--outline-variant:#d8c2bf;
+--inverse-surface:#392e2d;--inverse-on-surface:#ffedea;--inverse-primary:#ffb4ab;
+--surface-dim:#e8d6d3;--surface-bright:#fff8f7;--surface-container-lowest:#fff;--surface-container-low:#fff0ee;
+--surface-container:#fceae7;--surface-container-high:#f6e4e2;--surface-container-highest:#f1dedc;
+--ok:#1b6d3a;--on-ok:#fff;--ok-container:#c8f0d0;--on-ok-container:#00210c;
+--warn-container:#fbdfa6;--on-warn-container:#251a00}
+body.dark{
+--primary:#ffb4ab;--on-primary:#690005;--primary-container:#8c1d18;--on-primary-container:#ffdad6;
+--secondary:#e7bdb7;--on-secondary:#442926;--secondary-container:#5d3f3b;--on-secondary-container:#ffdad5;
+--tertiary:#dfc38c;--on-tertiary:#3e2e04;--tertiary-container:#574419;--on-tertiary-container:#fbdfa6;
+--error:#ffb4ab;--on-error:#690005;--error-container:#93000a;--on-error-container:#ffdad6;
+--background:#1a1110;--on-background:#f1dedc;--surface:#1a1110;--on-surface:#f1dedc;
+--surface-variant:#534341;--on-surface-variant:#d8c2bf;--outline:#a08c8a;--outline-variant:#534341;
+--inverse-surface:#f1dedc;--inverse-on-surface:#392e2d;--inverse-primary:#b3261e;
+--surface-dim:#1a1110;--surface-bright:#423735;--surface-container-lowest:#140c0b;--surface-container-low:#231918;
+--surface-container:#271d1c;--surface-container-high:#322826;--surface-container-highest:#3d3231;
+--ok:#8fd9a0;--on-ok:#003918;--ok-container:#00522a;--on-ok-container:#abf5bb;
+--warn-container:#574419;--on-warn-container:#fbdfa6}
+body{--font:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;--font-icon:"Material Symbols Rounded";word-break:keep-all;overflow-wrap:anywhere}
+main{max-inline-size:720px;margin:0 auto;inline-size:100%;padding:12px 16px 24px}
+.wrap{white-space:normal}
+.hero{background:var(--primary-container);color:var(--on-primary-container);border-radius:28px;padding:20px;margin-bottom:16px}
+.hero h4{margin:2px 0 0;font-weight:800;letter-spacing:-.02em}
+.hero .num{font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.hero progress{--_size:.6rem;margin-top:12px;color:var(--primary);background:color-mix(in srgb,var(--on-primary-container) 14%,transparent)}
+.label{font-size:.875rem;color:var(--on-surface-variant)}
+.hero .label{color:inherit;opacity:.85}
+.ses{display:grid;gap:10px}
+.sesc{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--surface-container-low);box-shadow:none;border:1px solid var(--outline-variant)}
+.sesc.now{background:var(--surface-container-high);border:2px solid var(--primary)}
+.sesc .ic{inline-size:48px;block-size:48px;border-radius:16px;display:grid;place-items:center;background:var(--secondary-container);color:var(--on-secondary-container);flex:none}
+.sesc.now .ic{background:var(--primary);color:var(--on-primary)}
+.sesc h6{margin:0;font-weight:700}
+.sesc .max{flex:1;white-space:normal}
+.sec{margin:24px 4px 8px;font-weight:700;font-size:1.05rem}
+.card{border-radius:20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);box-shadow:none;padding:0;overflow:hidden}
+.card .list>li{white-space:normal;border-top:1px solid var(--outline-variant)}
+.card .list>li:first-child{border-top:0}
+.card .list progress{margin-top:6px}
+.note{font-size:.85rem;color:var(--on-surface-variant);margin:16px 4px}
+.qbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.qbar progress{flex:1;--_size:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip.hot{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.chip.sub{background:var(--secondary-container);color:var(--on-secondary-container);border-color:transparent}
+.qt{font-size:1.15rem;font-weight:600;line-height:1.6;white-space:pre-wrap;margin:4px 0 14px}
+.qbox{background:var(--surface-container);border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:.97rem;line-height:1.6}
+.qbox div{padding:2px 0;white-space:pre-wrap}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;min-block-size:56px;border-radius:16px;border:1px solid var(--outline-variant);background:var(--surface-container-lowest);cursor:pointer;line-height:1.55;white-space:pre-wrap;font-size:1rem;text-align:start;color:var(--on-surface);position:relative;overflow:hidden}
+.opt:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.opt .n{flex:none;inline-size:28px;block-size:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface-container-high);font-weight:700;font-size:.9rem}
+.opt.ok{border:2px solid var(--ok);background:var(--ok-container);color:var(--on-ok-container)}
+.opt.ok .n{background:var(--ok);color:var(--on-ok)}
+.opt.no{border:2px solid var(--error);background:var(--error-container);color:var(--on-error-container)}
+.opt.no .n{background:var(--error);color:var(--on-error)}
+.opt.dim{opacity:.6;cursor:default}
+.opt.lock{cursor:default}
+.exp{margin-top:16px;border-radius:20px;background:var(--surface-container);padding:16px 18px}
+.verdict{display:flex;align-items:center;gap:8px;font-size:1.2rem;font-weight:800;margin-bottom:8px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--error)}
+.exp .t{white-space:pre-wrap;font-size:.98rem;line-height:1.7}
+.flag{display:flex;gap:8px;margin-top:12px;background:var(--warn-container);color:var(--on-warn-container);border-radius:12px;padding:10px 12px;font-size:.9rem;white-space:normal}
+.stick{position:sticky;bottom:12px;margin-top:16px;z-index:2}
+.stick button{inline-size:100%;block-size:56px;font-size:1.05rem;font-weight:700;border-radius:28px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{border-radius:20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);padding:14px 16px}
+.stat b{display:block;font-size:2rem;line-height:1.15;font-weight:800}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;block-size:140px;border-radius:20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);padding:14px 12px 8px}
+.days div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;block-size:100%;font-size:.75rem;color:var(--on-surface-variant);gap:4px}
+.days i{all:unset;display:block;inline-size:100%;max-inline-size:28px;background:var(--primary);border-radius:6px 6px 2px 2px;min-block-size:3px}
+details.w{border-radius:16px;background:var(--surface-container-low);border:1px solid var(--outline-variant);padding:0 14px;margin-bottom:10px}
+details.w summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;gap:8px;align-items:center;white-space:normal}
+details.w summary::-webkit-details-marker{display:none}
+details.w[open] summary{border-bottom:1px solid var(--outline-variant);margin-bottom:12px}
+details.w .qt{font-size:1rem}
+details.w .opt{min-block-size:0;padding:10px 12px;font-size:.95rem;cursor:default}
+details.w .exp{margin-bottom:14px}
+.empty{border-radius:20px;border:1px dashed var(--outline);padding:28px 16px;text-align:center;color:var(--on-surface-variant);white-space:normal}
+.empty i{font-size:40px;display:block;margin:0 auto 8px}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.top .logo{inline-size:36px;block-size:36px;border-radius:10px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
+.top h6{margin:0;font-weight:800}
+.swl li{justify-content:space-between}
+textarea{font:16px/1.4 var(--font)}
+nav.bottom a{white-space:nowrap}
+nav.bottom .badge{font-size:.7rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="light">
+<main id="app"><p class="label">문제를 불러오는 중이에요…</p></main>
+<nav class="bottom" id="nav" hidden>
+<a data-act="tab" data-v="home"><i>today</i><span>오늘</span></a>
+<a data-act="tab" data-v="wrong"><i>replay</i><span>오답노트</span></a>
+<a data-act="tab" data-v="stats"><i>bar_chart</i><span>기록</span></a>
+<a data-act="tab" data-v="set"><i>settings</i><span>설정</span></a>
+</nav>
+<script>
+{
+/* 밝은/어두운 화면: Claude 화면 설정이 있으면 따르고, 없으면 휴대폰 설정을 따름 */
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const applyMode=()=>{const t=document.documentElement.dataset.theme;const dark=t?t==='dark':mq.matches;document.body.classList.toggle('dark',dark);document.body.classList.toggle('light',!dark)};
+applyMode();mq.addEventListener?.('change',applyMode);
+const modeObs=new MutationObserver(applyMode);modeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const S=[
+ {k:'gae',n:'부동산학개론',r:'1차',ic:'apartment'},
+ {k:'min',n:'민법 및 민사특별법',r:'1차',ic:'gavel'},
+ {k:'jung',n:'중개사법령 및 중개실무',r:'2차',ic:'handshake'},
+ {k:'gong',n:'부동산공법',r:'2차',ic:'location_city'},
+ {k:'sise',n:'부동산공시법·세법',r:'2차',ic:'receipt_long'}];
+const SUB=Object.fromEntries(S.map(s=>[s.k,s]));
+const SES=[{n:'아침',r:[0,4],h:'출근 전',ic:'wb_twilight'},{n:'점심',r:[4,7],h:'점심 시간',ic:'lunch_dining'},{n:'저녁',r:[7,10],h:'하루 마무리',ic:'dark_mode'}];
+const PER=10,KEY='kjg-study-v1',MARK='①②③④⑤';
+const B={},Q={};
+let st=load(),view='home',quiz=null,dbRef=null,dbTimer=null,sync='이 기기에 저장돼요',resetArm=false;
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+function fresh(){return{v:1,on:Object.fromEntries(S.map(s=>[s.k,true])),hist:{},days:{},up:0}}
+function load(){try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&t.v===1)return t}catch(e){}return fresh()}
+function prune(){const keep=new Date();keep.setDate(keep.getDate()-90);const k=ymd(keep);for(const d of Object.keys(st.days))if(d<k)delete st.days[d]}
+function save(){
+ st.up=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+ if(dbRef){clearTimeout(dbTimer);dbTimer=setTimeout(()=>{
+  dbRef.set(JSON.parse(JSON.stringify(st))).then(()=>setSync('Claude 계정에도 저장돼요')).catch(()=>setSync('이 기기에만 저장됐어요'))},1200)}
+}
+function setSync(t){sync=t;const e=document.getElementById('sync');if(e)e.textContent=t}
+
+/* ---------- 하루 문제 배정 ---------- */
+function pick(k){
+ const pool=B[k]||[],h=st.hist;
+ let out=pool.filter(q=>!h[q.id]).slice(0,PER);
+ if(out.length<PER){
+  const seen=pool.filter(q=>h[q.id]).sort((a,b)=>(h[a.id].last-h[b.id].last)||(h[a.id].at-h[b.id].at));
+  out=out.concat(seen.slice(0,PER-out.length));
+ }
+ return out.map(q=>q.id);
+}
+function ensureDay(){
+ const d=today();let day=st.days[d],ch=false;
+ if(!day){day=st.days[d]={sets:{},ans:{}};ch=true}
+ for(const s of S)if(st.on[s.k]&&!day.sets[s.k]&&B[s.k]){day.sets[s.k]=pick(s.k);ch=true}
+ if(ch)save();
+ return day;
+}
+const sesIds=(day,si)=>{const[a,b]=SES[si].r;return S.filter(s=>st.on[s.k]&&day.sets[s.k]).flatMap(s=>day.sets[s.k].slice(a,b).filter(id=>Q[id]))};
+const nowSes=()=>{const h=new Date().getHours();return h<11?0:h<17?1:2};
+const wrongIds=()=>S.filter(s=>st.on[s.k]).flatMap(s=>(B[s.k]||[]).filter(q=>st.hist[q.id]&&st.hist[q.id].last===false).map(q=>q.id));
+
+/* ---------- 화면 ---------- */
+const bar=()=>`<div class="top"><span class="logo"><i>home_work</i></span><h6>하루중개사</h6></div>`;
+function render(){
+ nav.hidden=view==='quiz'||view==='result';
+ for(const b of nav.querySelectorAll('a')){b.classList.toggle('active',b.dataset.v===view);
+  if(b.dataset.v==='wrong'){const n=wrongIds().length;b.innerHTML='<i>replay</i><span>오답노트</span>'+(n?'<span class="badge">'+n+'</span>':'')}}
+ app.innerHTML=({home:rHome,quiz:rQuiz,result:rResult,wrong:rWrong,stats:rStats,set:rSet}[view]||rHome)();
+ if(view!=='quiz')window.scrollTo(0,0);
+}
+function rHome(){
+ const day=ensureDay(),all=[0,1,2].flatMap(i=>sesIds(day,i)),done=all.filter(id=>day.ans[id]!=null).length;
+ const d=new Date(),wd='일월화수목금토'[d.getDay()],ns=nowSes();
+ if(!all.length)return bar()+`<div class="empty"><i>tune</i>설정에서 공부할 과목을 하나 이상 골라 주세요.</div>`;
+ const cards=SES.map((s,i)=>{
+  const ids=sesIds(day,i),dn=ids.filter(id=>day.ans[id]!=null).length,ok=ids.filter(id=>Q[id]&&day.ans[id]===Q[id].ans).length;
+  const fin=dn===ids.length,now=i===ns&&!fin;
+  const lab=dn===0?'시작':!fin?'이어 풀기':'다시 보기';
+  const info=fin?`다 풀었어요 · ${ok}/${ids.length} 정답`:dn?`${dn}/${ids.length} 풀었어요`:`${ids.length}문제 · ${s.h}`;
+  return `<div class="sesc ${now?'now':''}"><span class="ic"><i>${fin?'task_alt':s.ic}</i></span><div class="max"><h6>${s.n}${now?' <span class="label">· 지금 풀 차례</span>':''}</h6><div class="label">${info}</div></div><button class="${now?'':fin?'border':'secondary-container'}" data-act="ses" data-i="${i}"><span>${lab}</span></button></div>`}).join('');
+ const subs=S.filter(s=>st.on[s.k]&&day.sets[s.k]).map(s=>{
+  const ids=day.sets[s.k],dn=ids.filter(id=>day.ans[id]!=null).length;
+  return `<li><i>${s.ic}</i><div class="max"><div>${esc(s.n)}</div><div class="label">${s.r} · 오늘 ${dn}/${ids.length}</div><progress value="${dn}" max="${ids.length}"></progress></div></li>`}).join('');
+ return bar()+`<div class="hero"><div class="label">${d.getMonth()+1}월 ${d.getDate()}일 (${wd}) · <i style="font-size:1rem;vertical-align:-3px">local_fire_department</i> 연속 ${streak()}일째</div><h4>오늘의 문제집</h4>
+ <div style="display:flex;align-items:flex-end;gap:8px;margin-top:12px"><span class="num">${done}</span><span class="label" style="padding-bottom:6px">/ ${all.length}문제 풀었어요</span></div><progress value="${done}" max="${all.length}"></progress></div>
+ <div class="ses">${cards}</div>
+ <div class="sec">과목별 오늘 10문제</div><div class="card"><ul class="list">${subs}</ul></div>
+ <p class="note">아침에 과목마다 4문제, 점심과 저녁에 3문제씩 나와요. 순서는 상관없이 언제든 풀 수 있고, 다음 날에는 안 푼 새 문제가 나와요. 모든 문제는 자주 출제된 유형을 바탕으로 새로 만든 연습 문제이고, 2026년 12월 시행 법령 기준이에요.</p>`;
+}
+const freqChip=q=>`<span class="chip ${q.freq>=3?'hot':''}"><i>${q.freq>=3?'local_fire_department':'star'}</i>${q.freq>=3?'빈출':q.freq==2?'자주 나옴':'가끔 나옴'}</span>`;
+const boxHtml=q=>q.box&&q.box.length?`<div class="qbox">${q.box.map(b=>`<div>${esc(b)}</div>`).join('')}</div>`:'';
+const flagHtml=q=>q.flag?`<div class="flag"><i>info</i><span>최근 개정 확인 필요: ${esc(q.flag)}</span></div>`:'';
+function rQuiz(){
+ if(!quiz||!quiz.ids.length){view='home';return rHome()}
+ const id=quiz.ids[quiz.i],q=Q[id],s=SUB[q.k],p=picked(id),n=quiz.ids.length;
+ const opts=q.opts.map((o,j)=>{const k=j+1;let c='';if(p!=null)c=k===q.ans?'ok':k===p?'no':'dim';
+  const act=p==null?`data-act="ans" data-n="${k}" role="button" tabindex="0"`:'';
+  return `<div class="opt ${c} ${p==null?'wave':'lock'}" ${act}><span class="n">${k===q.ans&&p!=null?'✓':MARK[j]}</span><span>${esc(o)}</span></div>`}).join('');
+ let ex='';
+ if(p!=null){const ok=p===q.ans;
+  ex=`<div class="exp"><div class="verdict ${ok?'ok':'no'}"><i>${ok?'check_circle':'cancel'}</i>${ok?'정답이에요':'아쉬워요, 정답은 '+MARK[q.ans-1]}</div><div class="t">${esc(q.exp)}</div>${flagHtml(q)}</div>
+  <div class="stick"><button data-act="next"><span>${quiz.i<n-1?'다음 문제':'결과 보기'}</span><i>arrow_forward</i></button></div>`}
+ const title=quiz.mode==='ses'?SES[quiz.si].n+' 문제':'오답 다시 풀기';
+ return `<div class="qbar"><button class="circle transparent" data-act="quit" aria-label="그만 풀기"><i>close</i></button><progress value="${quiz.i+(p!=null?1:0)}" max="${n}"></progress><span class="label">${quiz.i+1}/${n}</span></div>
+ <div class="chips"><span class="chip sub"><i>${s.ic}</i>${esc(s.n)}</span>${freqChip(q)}<span class="chip">${esc(q.topic)}</span></div>
+ <div class="label">${esc(title)}</div><div class="qt">${esc(q.q)}</div>${boxHtml(q)}
+ <div class="opts">${opts}</div>${ex}`;
+}
+function picked(id){return quiz.mode==='ses'?st.days[quiz.date]?.ans[id]:quiz.picked[id]}
+function rResult(){
+ const ids=quiz.ids,ans=ids.map(id=>picked(id)),got=ids.filter((id,i)=>ans[i]===Q[id].ans).length,doneN=ans.filter(a=>a!=null).length;
+ const by=S.map(s=>{const m=ids.filter(id=>Q[id].k===s.k);if(!m.length)return'';const g=m.filter(id=>picked(id)===Q[id].ans).length;
+  return `<li><i>${s.ic}</i><div class="max">${esc(s.n)}</div><b>${g}/${m.length}</b></li>`}).join('');
+ const wr=ids.filter(id=>picked(id)!=null&&picked(id)!==Q[id].ans);
+ return `<div class="hero"><div class="label">${quiz.mode==='ses'?SES[quiz.si].n+' 문제 결과':'오답 다시 풀기 결과'}</div>
+ <div style="display:flex;align-items:flex-end;gap:8px;margin-top:8px"><span class="num">${got}</span><span class="label" style="padding-bottom:6px">/ ${ids.length} 정답 · ${pct(got,ids.length)}점</span></div><progress value="${got}" max="${ids.length}"></progress>
+ ${doneN<ids.length?`<div class="label" style="margin-top:8px">${ids.length-doneN}문제는 아직 안 풀었어요.</div>`:''}</div>
+ <div class="card"><ul class="list">${by}</ul></div>
+ <div class="sec">틀린 문제 ${wr.length}개</div>${wr.length?wr.map(card).join('')+'<p class="note">틀린 문제는 오답노트에 모여요. 다시 풀어서 맞히면 빠져요.</p>':'<div class="empty"><i>celebration</i>틀린 문제가 없어요.</div>'}
+ <div class="stick"><button data-act="home"><i>home</i><span>처음으로</span></button></div>`;
+}
+function card(id){
+ const q=Q[id],h=st.hist[id],mine=quiz&&picked(id);
+ return `<details class="w"><summary><i>${SUB[q.k].ic}</i><span class="max">${esc(q.topic)} <span class="label">· ${esc(SUB[q.k].n)}</span></span><i>expand_more</i></summary><div class="qt">${esc(q.q)}</div>${boxHtml(q)}
+ <div class="opts">${q.opts.map((o,j)=>`<div class="opt ${j+1===q.ans?'ok':j+1===mine?'no':'dim'}"><span class="n">${MARK[j]}</span><span>${esc(o)}</span></div>`).join('')}</div>
+ <div class="exp"><div class="t">${esc(q.exp)}</div>${flagHtml(q)}${h?`<div class="label" style="margin-top:8px">지금까지 ${h.n}번 풀어 ${h.c}번 맞혔어요</div>`:''}</div></details>`;
+}
+function rWrong(){
+ const ids=wrongIds();
+ if(!ids.length)return bar()+`<div class="hero"><h4>오답노트</h4><div class="label">틀린 문제가 여기 모여요</div></div><div class="empty"><i>verified</i>지금은 다시 볼 문제가 없어요.</div>`;
+ const by=S.map(s=>{const m=ids.filter(id=>Q[id].k===s.k);return m.length?`<div class="sec">${esc(s.n)} ${m.length}개</div>${m.map(card).join('')}`:''}).join('');
+ return bar()+`<div class="hero"><h4>오답노트</h4><div style="display:flex;align-items:flex-end;gap:8px;margin-top:10px"><span class="num">${ids.length}</span><span class="label" style="padding-bottom:6px">문제를 다시 볼 차례예요</span></div></div>
+ <button class="responsive large" data-act="redo"><i>replay</i><span>오답 ${ids.length}문제 다시 풀기</span></button>${by}`;
+}
+function streak(){let n=0;const d=new Date();const has=k=>Object.keys(st.days[k]?.ans||{}).length>0;
+ if(!has(ymd(d)))d.setDate(d.getDate()-1);
+ while(has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function rStats(){
+ const rows=S.map(s=>{const pool=B[s.k]||[],seen=pool.filter(q=>st.hist[q.id]),tn=seen.reduce((a,q)=>a+st.hist[q.id].n,0),tc=seen.reduce((a,q)=>a+st.hist[q.id].c,0),left=pool.length-seen.length;
+  return `<li><i>${s.ic}</i><div class="max"><div>${esc(s.n)}${st.on[s.k]?'':' <span class="label">(쉬는 중)</span>'}</div>
+  <div class="label">${seen.length}/${pool.length}문제 풀어 봤어요 · 정답률 ${tn?pct(tc,tn)+'%':'-'}</div>
+  <div class="label">${left?'새 문제 '+Math.ceil(left/PER)+'일치 남음':'새 문제를 다 풀었어요. 이제 틀린 문제와 오래된 문제가 나와요'}</div><progress value="${seen.length}" max="${pool.length||1}"></progress></div></li>`}).join('');
+ const d=new Date();d.setDate(d.getDate()-6);const bars=[];let mx=1;
+ for(let i=0;i<7;i++){const k=ymd(d),c=Object.keys(st.days[k]?.ans||{}).length;mx=Math.max(mx,c);bars.push([d.getDate()+'일',c]);d.setDate(d.getDate()+1)}
+ const all=Object.values(st.hist),tn=all.reduce((a,h)=>a+h.n,0),tc=all.reduce((a,h)=>a+h.c,0);
+ return bar()+`<div class="hero"><h4>학습 기록</h4><div class="label"><i style="font-size:1rem;vertical-align:-3px">local_fire_department</i> 연속 ${streak()}일째 공부 중</div></div>
+ <div class="stats"><div class="stat"><span class="label">푼 문제</span><b>${all.length}</b></div><div class="stat"><span class="label">전체 정답률</span><b>${tn?pct(tc,tn)+'%':'-'}</b></div></div>
+ <div class="sec">최근 7일 푼 문제 수</div><div class="days">${bars.map(([l,c])=>`<div><span>${c||''}</span><i style="height:${Math.round(c/mx*80)}%"></i>${l}</div>`).join('')}</div>
+ <div class="sec">과목별</div><div class="card"><ul class="list">${rows}</ul></div>`;
+}
+function rSet(){
+ const sw=S.map(s=>`<li><i>${s.ic}</i><label class="max" for="on-${s.k}">${esc(s.n)}<div class="label">${s.r} · ${(B[s.k]||[]).length}문제</div></label><label class="switch"><input type="checkbox" id="on-${s.k}" data-act="tog" data-k="${s.k}" ${st.on[s.k]?'checked':''}><span></span></label></li>`).join('');
+ return bar()+`<div class="hero"><h4>설정</h4><div class="label" id="sync">${esc(sync)}</div></div>
+ <div class="sec">공부할 과목</div><div class="card"><ul class="list swl">${sw}</ul></div>
+ <p class="note">1차만 준비 중이면 2차 과목을 꺼 두세요. 끈 과목은 오늘 남은 문제와 오답노트에서도 빠지고, 진도는 그대로 남아요.</p>
+ <div class="sec">진도 옮기기</div><div class="card" style="padding:16px"><p class="label wrap">Claude에서 쓰던 하루중개사와 휴대폰에 설치한 하루중개사 사이에 진도를 옮길 때 써요. 한쪽에서 코드를 복사해 다른 쪽의 같은 칸에 붙여 넣으세요.</p>
+ <button class="border responsive" data-act="exp"><i>content_copy</i><span>진도 코드 복사하기</span></button>
+ <div class="field textarea border" style="margin-top:12px"><textarea id="pcode" placeholder="여기에 진도 코드를 붙여 넣으세요"></textarea></div>
+ <button class="responsive" data-act="imp"><i>download</i><span>붙여 넣은 코드로 진도 불러오기</span></button><p class="label wrap" id="pmsg" style="margin-top:8px"></p></div>
+ <div class="sec">문제에 대해</div><p class="note" style="margin-top:0">한국산업인력공단 공인중개사 시험에서 자주 나온 단원과 유형을 바탕으로 새로 만든 연습 문제예요. 실제 시험 문제를 그대로 옮긴 것은 아니에요. 2026년 12월 시행 법령 기준으로 썼고, 최근 개정 여부를 확인하지 못한 문제에는 노란 안내가 붙어요. 시험 직전에는 큐넷 공고와 최신 법령을 꼭 함께 확인하세요.</p>
+ <p class="note">화면: Beer CSS(MIT), Material Symbols(Apache 2.0), Pretendard(OFL)</p>
+ <div class="sec">진도 지우기</div><button class="border responsive" data-act="reset"><i>restart_alt</i><span>${resetArm?'한 번 더 누르면 모든 기록이 지워져요':'처음부터 다시 시작하기'}</span></button>`;
+}
+
+/* ---------- 동작 ---------- */
+function startSes(i){
+ const day=ensureDay(),ids=sesIds(day,i);if(!ids.length)return;
+ let k=ids.findIndex(id=>day.ans[id]==null);if(k<0)k=0;
+ quiz={mode:'ses',date:today(),si:i,ids,i:k,picked:{}};view='quiz';render();window.scrollTo(0,0);
+}
+function answer(n){
+ const id=quiz.ids[quiz.i],q=Q[id];if(picked(id)!=null)return;
+ const ok=n===q.ans,h=st.hist[id]||{n:0,c:0};h.n++;if(ok)h.c++;h.last=ok;h.at=Date.now();st.hist[id]=h;
+ if(quiz.mode==='ses'){(st.days[quiz.date]||(st.days[quiz.date]={sets:{},ans:{}})).ans[id]=n}else quiz.picked[id]=n;
+ save();render();
+ document.querySelector('.exp')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+function exportCode(){
+ const t=JSON.stringify({v:1,on:st.on,hist:st.hist,days:st.days[today()]?{[today()]:st.days[today()]}:{}});
+ const code='HJ1.'+btoa(unescape(encodeURIComponent(t)));const box=document.getElementById('pcode'),m=document.getElementById('pmsg');
+ const show=()=>{box.value=code;box.select();m.textContent='코드를 길게 눌러 복사하세요.'};
+ try{navigator.clipboard.writeText(code).then(()=>{m.textContent='진도 코드를 복사했어요. 다른 쪽 설정에 붙여 넣으세요.'},show)}catch(e){show()}
+}
+function importCode(){
+ const m=document.getElementById('pmsg');
+ try{const raw=document.getElementById('pcode').value.trim();if(!raw.startsWith('HJ1.'))throw 0;
+  const r=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));if(r.v!==1||typeof r.hist!=='object')throw 0;
+  for(const[id,h]of Object.entries(r.hist)){const c=st.hist[id];if(!c||(h.at||0)>(c.at||0))st.hist[id]=h}
+  for(const[d,v]of Object.entries(r.days||{}))if(!st.days[d])st.days[d]=v;
+  if(r.on)st.on=r.on;save();render();document.getElementById('pmsg').textContent='진도를 불러왔어요.'}
+ catch(e){m.textContent='코드를 읽지 못했어요. 처음부터 끝까지 다 붙여 넣었는지 확인해 주세요.'}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='tog')return;
+ if(a!=='reset'&&resetArm)resetArm=false;
+ if(a==='tab'){view=b.dataset.v;quiz=null;render()}
+ else if(a==='ses')startSes(+b.dataset.i);
+ else if(a==='ans')answer(+b.dataset.n);
+ else if(a==='next'){if(quiz.i<quiz.ids.length-1){quiz.i++;render();window.scrollTo(0,0)}else{view='result';render()}}
+ else if(a==='quit'){view=quiz.ids.some(id=>picked(id)!=null)?'result':'home';render()}
+ else if(a==='home'){view='home';quiz=null;render()}
+ else if(a==='redo'){const ids=wrongIds();if(ids.length){quiz={mode:'wrong',ids,i:0,picked:{}};view='quiz';render();window.scrollTo(0,0)}}
+ else if(a==='exp')exportCode();
+ else if(a==='imp')importCode();
+ else if(a==='reset'){if(!resetArm){resetArm=true;render()}else{resetArm=false;const on=st.on;st=fresh();st.on=on;save();view='home';render()}}
+});
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.opt[data-act]')){e.preventDefault();e.target.click()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;if(t.dataset?.act!=='tog')return;st.on[t.dataset.k]=t.checked;save();render();
+});
+
+/* ---------- 시작 ---------- */
+async function boot(){
+ try{
+  await Promise.all(S.map(s=>fetch('data/'+s.k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{B[s.k]=a;for(const q of a){q.k=s.k;Q[q.id]=q}})));
+ }catch(e){app.innerHTML='<div class="empty"><i>wifi_off</i>문제를 불러오지 못했어요. 화면을 새로 고쳐 주세요.</div>';return}
+ prune();
+ if(view==='quiz'&&!(quiz&&quiz.ids?.every(id=>Q[id])))view='home';
+ if(view==='result'&&!quiz)view='home';
+ render();connectDb();
+}
+async function connectDb(){
+ try{
+  const c=window.claude;if(!c?.use)return;
+  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;
+  const uid=await user.id();if(!uid)return;
+  const ref=db.doc('data/users/'+uid+'/progress');let first=true;
+  const timer=setTimeout(()=>{if(first)setSync('이 기기에 저장돼요')},10000);
+  ref.onSnapshot(snap=>{
+   if(snap.metadata?.fromCache)return;
+   clearTimeout(timer);
+   const r=snap.exists?snap.data():null;
+   if(r&&r.v===1&&(r.up||0)>(st.up||0)){st=JSON.parse(JSON.stringify(r));try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(view!=='quiz')render()}
+   if(first){first=false;dbRef=ref;setSync('Claude 계정에도 저장돼요');if(!r||(st.up||0)>(r.up||0))save()}
+  },()=>{clearTimeout(timer);setSync('이 기기에 저장돼요')});
+ }catch(e){}
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({view,quiz}));
+function start(d){if(d&&d.view){view=d.view;quiz=d.quiz||null}boot()}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
